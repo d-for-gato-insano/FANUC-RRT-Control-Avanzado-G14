@@ -88,7 +88,7 @@ Mapa id 0, inicio [249 104 40], meta [247 313 40] mm; semillas base 1–100 por 
 | Tiempo de cálculo (mediana, ms) | 1.1373 | 1.4697 |
 | Destinos calculados (mediana) | 14 | 16 |
 
-La semilla base 19 reproduce los conteos físicos de la tabla anterior. El 100 % observado corresponde al mapa fijo, no a una garantía general. La fase cambia las semillas efectivas, así que la comparación entre sentidos es descriptiva. Los resultados de la campaña se encuentran en la carpeta `resultados_estadisticas/` del repositorio. El script genera esa carpeta dentro de `matlab_bajo/` y exporta `resultados_individuales.csv`, `resultados_individuales.mat`, `resumen.csv` y cinco figuras PNG (elaboración propia con `Estadisticas_RRT.m`).
+La semilla base 19 reproduce los conteos físicos de la tabla anterior. El 100 % observado corresponde al mapa fijo, no a una garantía general. La fase cambia las semillas efectivas, así que la comparación entre sentidos es descriptiva. Los resultados de la campaña se encuentran en la carpeta `Anexos/resultados_estadisticas/` del repositorio. El script genera esa carpeta dentro de `matlab_bajo/` y exporta `resultados_individuales.csv`, `resultados_individuales.mat`, `resumen.csv` y cinco figuras PNG (elaboración propia con `Estadisticas_RRT.m`).
 
  No se midieron errores de seguimiento ni tiempos de ciclo sincronizados. El mapa representa un obstáculo de 130 × 75 × 125 mm; no son dimensiones físicas verificadas. La actualización del mapa y la cancelación están previstas en el código, pero no se validaron ante obstáculos móviles. El descriptor G14 requiere los recursos originales de la celda y no es una simulación autónoma. El análisis de Lyapunov del informe es nominal. No se implementó percepción por cámara.
 
