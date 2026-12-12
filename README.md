@@ -23,10 +23,10 @@ flowchart LR
 
 | Carpeta | Contenido |
 |---|---|
-| `matlab_bajo/` | Ocho módulos MATLAB, el mapa de las pruebas y el mapa base del generador. |
+| `matlab_bajo/` | Ocho módulos MATLAB, el script de validación estadística, el mapa de las pruebas y el mapa base del generador. |
 | `FANUC/` | `OMPLCONT.ls`, fuente disponible del receptor de protocolo 21. No se verificó identidad con el `CONTOPT` físico. |
 | `RoboGuide/` | `G14.rgw`, descriptor de la celda (requiere ROBOGUIDE licenciado y los modelos de la celda original). |
-| `Anexos/` | Fotografías de las pruebas y capturas de ROBOGUIDE. |
+| `Anexos/` | Fotografías, capturas de ROBOGUIDE y resultados de la campaña computacional en `estadisticas/`. |
 | `Documentacion/` | Informe final en PDF. |
 
 ## Módulos MATLAB
@@ -41,6 +41,7 @@ flowchart LR
 | `RoboGuide_Continuo.m` | Ciclo de ida y vuelta con el protocolo 21, garra y cancelación. |
 | `GenerarEscenario.m` | Crea mapas con cajas en una cuadrícula 3×3. |
 | `PublicarEscenario.m` | Reemplaza el mapa activo de forma atómica. |
+| `Estadisticas_RRT.m` | Ejecuta el RRT original con semillas variables sin conexión al robot; exporta resultados y figuras. |
 
 ## Uso
 
@@ -66,14 +67,35 @@ Tiempo de planificación mostrado: 1 a 31.5 ms.
 
 Videos de las pruebas: [Google Drive](https://drive.google.com/drive/folders/12sIDPvWOJ4Pvc_ImKVRyN_a57jrM0mCm?usp=sharing).
 
-Requisitos: MATLAB (R2026a reportada durante el desarrollo; versión exacta del equipo de ensayo no registrada), sin toolboxes adicionales para la planificación; `tcpclient` para la conexión.
+Requisitos: MATLAB R2026a (26.1.0.3203278 en la campaña estadística; versión exacta de la estación de ensayo físico no registrada), sin toolboxes adicionales para la planificación; `tcpclient` para la conexión.
 
 ## Alcance y reproducibilidad
 
-Los valores de la tabla proceden de las capturas y registros de las pruebas documentadas; no son resultados estadísticos de una campaña de ensayos. No se midieron errores de seguimiento ni tiempos de ciclo sincronizados. El mapa representa un obstáculo de 130 × 75 × 125 mm; no son dimensiones físicas verificadas. La actualización del mapa y la cancelación están previstas en el código, pero no se validaron ante obstáculos móviles. El descriptor G14 requiere los recursos originales de la celda y no es una simulación autónoma. El análisis de Lyapunov del informe es nominal. No se implementó percepción por cámara.
+Los valores de la tabla anterior proceden de las pruebas físicas. La campaña computacional se ejecutó por separado en MATLAB R2026a, sin conexión al robot.
+
+```matlab
+cd matlab_bajo
+Estadisticas_RRT(100)
+```
+
+Mapa id 0, inicio [249 104 40], meta [247 313 40] mm; semillas base 1–100 por sentido, semilla efectiva base + id + fase. Se descartó una llamada de calentamiento.
+
+| Indicador | Ida | Regreso |
+|---|---:|---:|
+| Éxitos | 100/100 | 100/100 |
+| Iteraciones (mediana) | 51 | 82 |
+| Longitud (mediana, mm) | 412.17 | 469.60 |
+| Tiempo de cálculo (mediana, ms) | 1.1373 | 1.4697 |
+| Destinos calculados (mediana) | 14 | 16 |
+
+La semilla base 19 reproduce los conteos físicos de la tabla anterior. El 100 % observado corresponde al mapa fijo, no a una garantía general. La fase cambia las semillas efectivas, así que la comparación entre sentidos es descriptiva. [Figuras y resumen de consola](Anexos/estadisticas/). El script exporta los CSV y MAT originales a `matlab_bajo/resultados_estadisticas/`; conservar y subir esos archivos originales de la ejecución para completar la trazabilidad. El CSV de resumen transcrito no sustituye los datos individuales.
+
+ No se midieron errores de seguimiento ni tiempos de ciclo sincronizados. El mapa representa un obstáculo de 130 × 75 × 125 mm; no son dimensiones físicas verificadas. La actualización del mapa y la cancelación están previstas en el código, pero no se validaron ante obstáculos móviles. El descriptor G14 requiere los recursos originales de la celda y no es una simulación autónoma. El análisis de Lyapunov del informe es nominal. No se implementó percepción por cámara.
 
 - [Informe final](Documentacion/Informe_Final.pdf)
 - [Evidencias fotográficas](Anexos/figuras/)
 - [Videos experimentales](https://drive.google.com/drive/folders/12sIDPvWOJ4Pvc_ImKVRyN_a57jrM0mCm?usp=sharing)
 
-Se utilizó asistencia de IA para la documentación y su revisión. Los integrantes deben revisar el material publicado y declarar la asistencia según las reglas del curso.
+## Declaración del uso de IA
+
+Usamos un asistente de IA para organizar y redactar parte de la documentación, revisar la consistencia del informe y apoyar la revisión y el desarrollo del código cuando fue necesario. El código MATLAB, el programa CONTOPT y la configuración en ROBOGUIDE forman parte del trabajo del grupo; las pruebas físicas y los datos experimentales proceden de nuestras propias ejecuciones. Revisamos y validamos el contenido final.

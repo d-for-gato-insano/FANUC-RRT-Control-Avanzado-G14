@@ -1,0 +1,11 @@
+sentido,variable,n,exito_pct,media,desviacion,mediana,minimo,maximo
+ida,iteraciones,100,100,58.39,24.988,51,23,198
+ida,nodos,100,100,40.34,16.848,35,20,130
+ida,puntos,100,100,14.44,2.0465,14,11,20
+ida,longitud_mm,100,100,418.52,59.233,412.17,321.47,582.18
+ida,tiempo_ms,100,100,1.3243,0.80367,1.1373,0.575,6.8169
+regreso,iteraciones,100,100,88.11,34.212,82,34,206
+regreso,nodos,100,100,63.32,24.535,56,28,151
+regreso,puntos,100,100,16.49,2.5839,16,12,25
+regreso,longitud_mm,100,100,476.48,75.2,469.6,327.18,734.15
+regreso,tiempo_ms,100,100,1.6065,0.54743,1.4697,0.7047,3.6237
