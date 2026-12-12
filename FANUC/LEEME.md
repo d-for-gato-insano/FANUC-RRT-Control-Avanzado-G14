@@ -1,0 +1,3 @@
+# Programa receptor
+
+`OMPLCONT.ls` es el fuente entregado por el grupo (protocolo de aplicación 21, UF 3, UT 1, movimientos FINE). `OMPLCONT_virtual.TP` es el binario encontrado en el respaldo ShutdownBackup de ROBOGUIDE; coincide byte a byte con el del SavePoint del 11/11/2026. No se verificó que corresponda exactamente al fuente LS ni al CONTOPT cargado en el robot físico. El binario físico CONTOPT no fue adjuntado. El fuente llama a OPENGRIPER y CLOSEGRIPER; esos subprogramas no se encontraron. También depende de PR[1], configuración de marcos y asignaciones de memoria del controlador. No es un paquete listo para activar movimientos en otro robot.
