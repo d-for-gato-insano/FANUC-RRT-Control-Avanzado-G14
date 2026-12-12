@@ -24,7 +24,7 @@ flowchart TD
 | `matlab_bajo/` | Ocho módulos MATLAB, mapa activo y mapa base requerido por el generador. |
 | `FANUC/` | Fuente OMPLCONT y binario del respaldo virtual (no es CONTOPT físico). |
 | `RoboGuide/` | Descriptor de la celda, no autónomo; ver dependencias. |
-| `Anexos/` | Figuras y videos experimentales; material teórico identificado. |
+| `Anexos/` | Figuras experimentales y enlace a los videos en Google Drive; material teórico identificado. |
 | `Documentacion/` | Informe final y trazabilidad de los archivos. |
 
 ## Módulos MATLAB
@@ -67,6 +67,10 @@ Son datos de los ensayos, no instrucciones de puesta en marcha universal. La fue
 ## Resultados y límites
 
 Los videos y capturas documentan el recorrido alrededor de un bloque conocido y el recorrido cuando se retiró el bloque sin cambiar el mapa virtual. Se observaron rutas de 14 puntos y las cifras de iteraciones descritas en el informe. El análisis de Lyapunov se refiere a un modelo nominal. No se comprobó el error de seguimiento, la ausencia de colisiones de todos los eslabones ni la detección por cámara. La visión y los obstáculos móviles son extensiones investigadas, no resultados experimentales. La estadística Python del informe no puede reproducirse con los archivos entregados.
+
+## Evidencias audiovisuales
+
+[Ver los dos videos de las pruebas físicas en Google Drive](https://drive.google.com/drive/folders/12sIDPvWOJ4Pvc_ImKVRyN_a57jrM0mCm?usp=sharing). Los archivos de video se alojan externamente; las capturas seleccionadas están en `Anexos/figuras/`. El informe contiene el enlace y un código QR en el Anexo B.
 
 ## Autoría y publicación
 
