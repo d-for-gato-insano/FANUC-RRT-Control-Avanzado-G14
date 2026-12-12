@@ -26,7 +26,7 @@ flowchart LR
 | `matlab_bajo/` | Ocho módulos MATLAB, el script de validación estadística, el mapa de las pruebas y el mapa base del generador. |
 | `FANUC/` | `OMPLCONT.ls`, fuente disponible del receptor de protocolo 21. No se verificó identidad con el `CONTOPT` físico. |
 | `RoboGuide/` | `G14.rgw`, descriptor de la celda (requiere ROBOGUIDE licenciado y los modelos de la celda original). |
-| `Anexos/` | Fotografías, capturas de ROBOGUIDE y resultados de la campaña computacional en `estadisticas/`. |
+| `Anexos/` | Fotografías y capturas de ROBOGUIDE. |
 | `Documentacion/` | Informe final en PDF. |
 
 ## Módulos MATLAB
@@ -88,7 +88,7 @@ Mapa id 0, inicio [249 104 40], meta [247 313 40] mm; semillas base 1–100 por 
 | Tiempo de cálculo (mediana, ms) | 1.1373 | 1.4697 |
 | Destinos calculados (mediana) | 14 | 16 |
 
-La semilla base 19 reproduce los conteos físicos de la tabla anterior. El 100 % observado corresponde al mapa fijo, no a una garantía general. La fase cambia las semillas efectivas, así que la comparación entre sentidos es descriptiva. [Figuras y resumen de consola](Anexos/estadisticas/). El script exporta los CSV y MAT originales a `matlab_bajo/resultados_estadisticas/`; conservar y subir esos archivos originales de la ejecución para completar la trazabilidad. El CSV de resumen transcrito no sustituye los datos individuales.
+La semilla base 19 reproduce los conteos físicos de la tabla anterior. El 100 % observado corresponde al mapa fijo, no a una garantía general. La fase cambia las semillas efectivas, así que la comparación entre sentidos es descriptiva. Los resultados de la campaña se encuentran en la carpeta `resultados_estadisticas/` del repositorio. El script genera esa carpeta dentro de `matlab_bajo/` y exporta `resultados_individuales.csv`, `resultados_individuales.mat`, `resumen.csv` y cinco figuras PNG (elaboración propia con `Estadisticas_RRT.m`).
 
  No se midieron errores de seguimiento ni tiempos de ciclo sincronizados. El mapa representa un obstáculo de 130 × 75 × 125 mm; no son dimensiones físicas verificadas. La actualización del mapa y la cancelación están previstas en el código, pero no se validaron ante obstáculos móviles. El descriptor G14 requiere los recursos originales de la celda y no es una simulación autónoma. El análisis de Lyapunov del informe es nominal. No se implementó percepción por cámara.
 
