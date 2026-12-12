@@ -1,4 +1,12 @@
+# Archivos MATLAB
 *.m linguist-language=MATLAB
-*.ls linguist-language=Text linguist-detectable=false
-*.LS linguist-language=Text linguist-detectable=false
+
+# Programas FANUC, no LiveScript
+*.ls linguist-detectable=false
+*.LS linguist-detectable=false
+FANUC/** linguist-detectable=false
+
+# Datos binarios
 *.mat binary
+*.TP binary
+*.tp binary
