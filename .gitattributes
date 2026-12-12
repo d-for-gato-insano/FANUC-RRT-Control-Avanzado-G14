@@ -1,0 +1,4 @@
+*.m linguist-language=MATLAB
+*.ls linguist-language=Text linguist-detectable=false
+*.LS linguist-language=Text linguist-detectable=false
+*.mat binary
