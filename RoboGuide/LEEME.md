@@ -1,3 +1,3 @@
-# Celda virtual G14
+# Celda G14
 
-Descriptor `G14.rgw` de ROBOGUIDE V10 (Rev. D), controlador virtual V9.40, procedente de la carpeta entregada. Se sustituyeron las rutas absolutas locales de dos recursos CAD por rutas relativas. El descriptor **no constituye una celda ejecutable autónoma**. Requiere la instalación licenciada de ROBOGUIDE, el controlador virtual y los recursos de la celda original (CART_ASSEMBLY.rcf, modelo de garra SCHUNK y biblioteca FANUC). No se publican imágenes de firmware, recursos CAD de terceros, archivos del sistema ni respaldos completos. Conservar la carpeta original del laboratorio de forma privada y solicitar autorización antes de distribuirla. Las capturas de la celda se encuentran en `Anexos/figuras/`.
+`G14.rgw`: descriptor de la celda con rutas relativas. Requiere ROBOGUIDE licenciado, controlador virtual y los recursos CAD de la celda original. No constituye una celda autónoma. Las capturas publicadas corresponden a la verificación cinemática de A2_CRX; no documentan la ejecución SNPX de G14.
